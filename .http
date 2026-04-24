@@ -1,0 +1,61 @@
+# The basic request
+### Variables
+@baseUrl = http://localhost:3000
+@contentType = application/json
+### Base URL
+http://{{baseUrl}}
+
+### Get all tasks
+GET {{baseUrl}}/tasks
+### Get a task by ID
+GET {{baseUrl}}/tasks/123
+
+### Create a new task
+# @name createTask
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "Task 1",
+  "description": "This is task 1",
+  "status": "OPEN"
+}
+
+### create a new task with inproper status
+POST {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "title": "Task 1",
+  "description": "This is task 1",
+  "status": "IN_PROGRESS"
+}
+
+
+### Set a task id
+@taskId = {{createTask.response.body.id}}
+
+
+### Create a new task with invalid status
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+
+{
+  "title": "Task 1",
+  "description": "This is task 1",
+  "status": "INVALID_STATUS"
+}
+
+# e9a9a192-d8c0-4706-94b8-36eeb9c24985
+
+###  Update the Task status
+PATCH  {{baseUrl}}/tasks/{{taskId}}
+Content-Type: {{contentType}}
+
+{
+  "status": "DONE"
+}
+
+# daffab34-0844-48df-915f-d0a99560ab80
+### Delete a task
+DELETE  {{baseUrl}}/tasks/{{taskId}}
